@@ -319,6 +319,11 @@ ul { list-style: none; }
 .photo-slot.no-photo .photo-fallback { display: block; }
 .photo-slot.no-photo .fallback-caption { display: inline; }
 
+/* US map of MEG labs: show the whole map at its own 16:10 shape instead of
+   cropping it to the fixed 420px photo height used by .photo-slot */
+.map-figure { padding: 1.25rem; }
+.map-figure img { height: auto; object-fit: contain; }
+
 /* Rendered 3D dipole map (dark background already matches --navy) */
 .dipole-figure { padding: 1.25rem; }
 .dipole-figure img { width: 100%; height: auto; }
