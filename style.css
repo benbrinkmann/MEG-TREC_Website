@@ -98,7 +98,7 @@ ul { list-style: none; }
   color: var(--white);
 }
 /* Logo sits in the upper left; its black background was converted to transparency */
-.nav-brand img { height: calc(var(--nav-h) - 14px); width: auto; }
+.nav-brand img { height: 58px; width: auto; }   /* fixed size; the bar height gives it room */
 .nav-brand span {
   color: var(--accent-light);
   font-size: .7rem;
