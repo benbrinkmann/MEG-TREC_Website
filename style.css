@@ -1,6 +1,7 @@
 /* ─── MEG-TREC — SHARED STYLESHEET ──────────────────────────────────────────────
    Structure adapted from the Northwoods Cabin site (same section order and
-   class names where possible), recolored to a navy/teal scientific palette.
+   class names where possible). Dark palette of black and navy tones, with
+   an azure accent and a gold highlight taken from the MEG-TREC logo.
    Page-specific layouts that more than one page uses (hero, cards, split,
    sidebar layout) live here so every page stays consistent.
    To restyle the whole site, edit the tokens in :root first.
@@ -10,26 +11,30 @@
 
 /* ─── TOKENS ─────────────────────────────────────────────────────────────────── */
 :root {
-  /* Dark tones (navigation, headers, dark bands) */
-  --navy-deep:   #0a1d30;
-  --navy:        #0f2a44;
-  --ocean:       #1d4e6e;
+  /* Background tones, darkest first */
+  --black:        #04060b;   /* page background */
+  --navy-deep:    #070d18;   /* footer, header gradients */
+  --navy:         #0c1628;   /* navigation, dark bands, figure panels */
+  --mist:         #0a1323;   /* alternating sections */
+  --surface:      #101d33;   /* cards and tables */
+  --ocean:        #17305a;   /* call to action band, table headers */
 
-  /* Accent tones. --teal is dark enough for text on light backgrounds;
-     --teal-light is for accents on dark backgrounds only. */
-  --teal:        #157a7a;
-  --teal-light:  #5fbfb8;
+  /* Accents from the logo: azure for links and labels, gold for highlights */
+  --accent:       #4ea8ff;
+  --accent-light: #8cc8ff;
+  --gold:         #f0b429;
 
-  /* Light tones (page backgrounds, alternating sections) */
-  --mist:        #e9f1f3;
-  --ivory:       #f8fafb;
-  --white:       #ffffff;
+  /* Text on dark backgrounds */
+  --white:        #ffffff;
+  --heading:      #f2f6fb;
+  --ink:          #d5dde8;   /* body text */
+  --slate:        #a3b1c2;   /* secondary text */
+  --muted:        #7d8a9c;
+  --rule:         rgba(255,255,255,.12);
 
-  /* Text */
-  --ink:         #1c2733;
-  --slate:       #4a5a68;
-  --muted:       #7a8a96;
-  --rule:        #d6e2e6;
+  /* Kept for the light figure plates on the education page */
+  --plate:        #ffffff;
+  --plate-text:   #4a5a68;
 
   --ff-display:  'Source Serif 4', Georgia, serif;
   --ff-body:     'Source Serif 4', Georgia, serif;
@@ -39,9 +44,9 @@
   --max-w:       1200px;
   --r:           4px;
 
-  --shadow-sm:   0 2px 8px rgba(10,29,48,.10);
-  --shadow-md:   0 6px 24px rgba(10,29,48,.16);
-  --shadow-lg:   0 16px 48px rgba(10,29,48,.22);
+  --shadow-sm:   0 2px 10px rgba(0,0,0,.35);
+  --shadow-md:   0 8px 28px rgba(0,0,0,.45);
+  --shadow-lg:   0 18px 52px rgba(0,0,0,.55);
 }
 
 /* ─── RESET ──────────────────────────────────────────────────────────────────── */
@@ -49,7 +54,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--ff-body);
-  background: var(--ivory);
+  background: var(--black);
   color: var(--ink);
   font-size: 1.0625rem;
   line-height: 1.7;
@@ -61,7 +66,7 @@ ul { list-style: none; }
 
 /* Links inside running text are underlined so they are recognizable */
 .prose a:not(.btn), p a:not(.btn) {
-  color: var(--teal);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -79,13 +84,13 @@ ul { list-style: none; }
   align-items: center;
   justify-content: space-between;
   padding: 0 2.5rem;
-  background: rgba(15, 42, 68, 0.94);
+  background: rgba(7, 13, 24, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(95, 191, 184, 0.25);
+  border-bottom: 1px solid rgba(78, 168, 255, 0.22);
   transition: background .3s;
 }
-.site-nav.scrolled { background: rgba(10, 29, 48, 0.98); }
+.site-nav.scrolled { background: rgba(4, 6, 11, 0.97); }
 .nav-brand {
   font-family: var(--ff-sans);
   font-size: 1.15rem;
@@ -94,9 +99,10 @@ ul { list-style: none; }
   letter-spacing: .04em;
   line-height: 1.15;
 }
+.nav-brand b { color: var(--gold); font-weight: 600; }   /* echoes the gold TREC in the logo */
 .nav-brand span {
   display: block;
-  color: var(--teal-light);
+  color: var(--accent-light);
   font-size: .62rem;
   font-weight: 500;
   letter-spacing: .14em;
@@ -123,7 +129,7 @@ ul { list-style: none; }
   position: absolute;
   bottom: 0; left: 0;
   width: 0; height: 1px;
-  background: var(--teal-light);
+  background: var(--accent-light);
   transition: width .25s;
 }
 .nav-links a:hover,
@@ -131,14 +137,14 @@ ul { list-style: none; }
 .nav-links a:hover::after,
 .nav-links a.active::after { width: 100%; }
 .nav-cta {
-  background: var(--teal) !important;
-  color: var(--white) !important;
+  background: var(--gold) !important;
+  color: var(--black) !important;
   padding: .55rem 1.25rem !important;
   border-radius: 2px !important;
   font-weight: 600 !important;
   transition: background .2s, transform .15s !important;
 }
-.nav-cta:hover { background: #1a9090 !important; transform: translateY(-1px); }
+.nav-cta:hover { background: #ffc94d !important; transform: translateY(-1px); }
 .nav-cta::after { display: none !important; }
 
 /* Hamburger button (mobile only) */
@@ -155,7 +161,7 @@ ul { list-style: none; }
 /* ─── PAGE HEADER (inner pages) ─────────────────────────────────────────────── */
 .page-header {
   padding: calc(var(--nav-h) + 3.5rem) 2rem 3.5rem;
-  background: linear-gradient(160deg, var(--navy-deep) 0%, var(--ocean) 100%);
+  background: linear-gradient(160deg, var(--black) 0%, var(--navy) 55%, var(--ocean) 100%);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -167,7 +173,7 @@ ul { list-style: none; }
   inset: 0;
   background: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.05'%3E%3Cellipse cx='80' cy='80' rx='20' ry='14'/%3E%3Cellipse cx='80' cy='80' rx='40' ry='28'/%3E%3Cellipse cx='80' cy='80' rx='60' ry='42'/%3E%3Cellipse cx='80' cy='80' rx='80' ry='56'/%3E%3C/g%3E%3C/svg%3E");
 }
-.page-header .eyebrow { color: var(--teal-light); position: relative; }
+.page-header .eyebrow { color: var(--accent-light); position: relative; }
 .page-header h1 {
   font-family: var(--ff-display);
   font-size: clamp(2rem, 5vw, 3.25rem);
@@ -186,10 +192,24 @@ ul { list-style: none; }
 .header-rule {
   display: block;
   width: 60px; height: 2px;
-  background: var(--teal-light);
+  background: var(--accent-light);
   margin: 1.25rem auto 0;
   position: relative;
 }
+
+/* ─── LOGO CARD ─────────────────────────────────────────────────────────────────
+   The logo artwork has a white background, so it is shown on a white card
+   with a soft azure glow that echoes the field lines in the logo. */
+.logo-card {
+  display: block;
+  width: min(440px, 82vw);
+  margin: 0 auto 2rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(140,200,255,.25), 0 0 48px rgba(78,168,255,.35), var(--shadow-lg);
+}
+.logo-card img { width: 100%; height: auto; }
 
 /* ─── CONTAINERS ─────────────────────────────────────────────────────────────── */
 .container { max-width: var(--max-w); margin: 0 auto; padding: 0 2rem; }
@@ -204,7 +224,7 @@ ul { list-style: none; }
   font-weight: 600;
   letter-spacing: .18em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--accent);
   display: block;
   margin-bottom: .75rem;
 }
@@ -212,7 +232,7 @@ ul { list-style: none; }
   font-family: var(--ff-display);
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 600;
-  color: var(--navy);
+  color: var(--heading);
   line-height: 1.2;
   margin-bottom: .5rem;
 }
@@ -224,7 +244,7 @@ ul { list-style: none; }
 }
 .divider {
   width: 50px; height: 2px;
-  background: var(--teal);
+  background: var(--accent);
   margin: 1rem 0 2rem;
 }
 .divider-center { margin: 1rem auto 2rem; }
@@ -242,12 +262,12 @@ ul { list-style: none; }
   transition: all .2s;
   cursor: pointer;
 }
-.btn-primary { background: var(--teal); color: var(--white); }
-.btn-primary:hover { background: #1a9090; transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.btn-outline { border: 1.5px solid var(--teal-light); color: var(--teal-light); }
-.btn-outline:hover { background: var(--teal-light); color: var(--navy-deep); transform: translateY(-2px); }
-.btn-navy { background: var(--navy); color: var(--white); }
-.btn-navy:hover { background: var(--ocean); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-primary { background: var(--gold); color: var(--black); }
+.btn-primary:hover { background: #ffc94d; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-outline { border: 1.5px solid var(--accent-light); color: var(--accent-light); }
+.btn-outline:hover { background: var(--accent-light); color: var(--black); transform: translateY(-2px); }
+.btn-navy { background: var(--ocean); color: var(--white); border: 1px solid rgba(140,200,255,.35); }
+.btn-navy:hover { background: #1f3f73; transform: translateY(-2px); box-shadow: var(--shadow-md); }
 
 /* ─── HIGHLIGHT CARDS (three column feature row) ────────────────────────────── */
 .highlights-grid {
@@ -256,19 +276,19 @@ ul { list-style: none; }
   gap: 1.5rem;
 }
 .highlight-card {
-  background: var(--white);
-  border-top: 3px solid var(--teal);
+  background: var(--surface);
+  border-top: 3px solid var(--accent);
   padding: 2rem 1.75rem;
   border-radius: var(--r);
   box-shadow: var(--shadow-sm);
   transition: transform .25s, box-shadow .25s;
 }
 .highlight-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.highlight-icon { width: 40px; height: 40px; margin-bottom: 1rem; color: var(--teal); }
+.highlight-icon { width: 40px; height: 40px; margin-bottom: 1rem; color: var(--accent); }
 .highlight-card h3 {
   font-family: var(--ff-display);
   font-size: 1.2rem;
-  color: var(--navy);
+  color: var(--heading);
   margin-bottom: .5rem;
 }
 .highlight-card p { font-size: 1rem; color: var(--slate); line-height: 1.6; }
@@ -280,13 +300,14 @@ ul { list-style: none; }
   gap: 4rem;
   align-items: center;
 }
-.split-decorator { width: 60px; height: 3px; background: var(--teal); margin-bottom: 1.5rem; }
+.split-decorator { width: 60px; height: 3px; background: var(--accent); margin-bottom: 1.5rem; }
 .split-figure {
   background: var(--navy);
+  border: 1px solid rgba(255,255,255,.08);
   border-radius: var(--r);
   box-shadow: var(--shadow-lg);
   padding: 2rem;
-  color: var(--teal-light);
+  color: var(--accent-light);
 }
 .split-figure figcaption {
   font-family: var(--ff-sans);
@@ -325,8 +346,8 @@ ul { list-style: none; }
 }
 .dark-section .section-title { color: var(--white); }
 .dark-section .section-sub { color: rgba(255,255,255,.7); }
-.dark-section .eyebrow { color: var(--teal-light); }
-.dark-section .divider { background: var(--teal-light); }
+.dark-section .eyebrow { color: var(--accent-light); }
+.dark-section .divider { background: var(--accent-light); }
 .tile-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -344,7 +365,7 @@ ul { list-style: none; }
   font-family: var(--ff-sans);
   font-size: .95rem;
   font-weight: 600;
-  color: var(--teal-light);
+  color: var(--accent-light);
   margin-bottom: .4rem;
 }
 .tile p { font-size: .98rem; color: rgba(255,255,255,.78); line-height: 1.6; }
@@ -386,7 +407,7 @@ ul { list-style: none; }
   font-weight: 600;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--accent);
   margin-bottom: 1rem;
 }
 .sidebar-nav { display: flex; flex-direction: column; gap: .2rem; }
@@ -400,16 +421,16 @@ ul { list-style: none; }
 }
 .sidebar-nav a:hover,
 .sidebar-nav a.active {
-  color: var(--navy);
-  border-color: var(--teal);
-  background: rgba(21,122,122,.07);
+  color: var(--heading);
+  border-color: var(--accent);
+  background: rgba(78,168,255,.08);
 }
 .content-group { margin-bottom: 3.5rem; scroll-margin-top: calc(var(--nav-h) + 1.5rem); }
 .content-group-title {
   font-family: var(--ff-display);
   font-size: 1.6rem;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--heading);
   margin-bottom: 1.25rem;
   padding-bottom: .6rem;
   border-bottom: 2px solid var(--rule);
@@ -418,13 +439,13 @@ ul { list-style: none; }
   font-family: var(--ff-sans);
   font-size: 1rem;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--heading);
   margin: 1.75rem 0 .5rem;
 }
 
 /* Figures and callouts used on the education page */
 .figure {
-  background: var(--white);
+  background: var(--plate);
   border: 1px solid var(--rule);
   border-radius: var(--r);
   padding: 1.5rem;
@@ -434,19 +455,19 @@ ul { list-style: none; }
 .figure figcaption {
   font-family: var(--ff-sans);
   font-size: .8rem;
-  color: var(--slate);
+  color: var(--plate-text);
   line-height: 1.5;
   margin-top: 1rem;
 }
 .callout {
-  background: var(--mist);
-  border-left: 3px solid var(--teal);
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
   padding: 1.1rem 1.4rem;
   margin: 1.5rem 0;
   border-radius: 0 var(--r) var(--r) 0;
   font-size: 1rem;
 }
-.callout strong { font-family: var(--ff-sans); font-size: .85rem; color: var(--navy); }
+.callout strong { font-family: var(--ff-sans); font-size: .85rem; color: var(--heading); }
 
 /* Simple data table */
 .data-table {
@@ -454,7 +475,7 @@ ul { list-style: none; }
   border-collapse: collapse;
   font-size: .95rem;
   margin: 1.5rem 0;
-  background: var(--white);
+  background: var(--surface);
 }
 .data-table th, .data-table td {
   text-align: left;
@@ -468,7 +489,7 @@ ul { list-style: none; }
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--white);
-  background: var(--navy);
+  background: var(--ocean);
 }
 .table-wrap { overflow-x: auto; }
 
@@ -486,8 +507,8 @@ sup.ref a { text-decoration: none; font-family: var(--ff-sans); font-size: .7rem
   align-items: start;      /* a longer card does not stretch its whole row */
 }
 .member {
-  background: var(--white);
-  border-top: 3px solid var(--teal);
+  background: var(--surface);
+  border-top: 3px solid var(--accent);
   border-radius: var(--r);
   box-shadow: var(--shadow-sm);
   padding: 1.75rem 1.5rem;
@@ -497,8 +518,8 @@ sup.ref a { text-decoration: none; font-family: var(--ff-sans); font-size: .7rem
   width: 120px; height: 120px;
   margin: 0 auto 1rem;
   border-radius: 50%;
-  background: var(--navy);
-  color: var(--teal-light);
+  background: var(--ocean);
+  color: var(--accent-light);
   font-family: var(--ff-sans);
   font-weight: 600;
   font-size: 1.8rem;
@@ -513,7 +534,7 @@ sup.ref a { text-decoration: none; font-family: var(--ff-sans); font-size: .7rem
   margin: 0 auto 1rem;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--mist);
+  border: 3px solid var(--ocean);
 }
 .member-photo + .member-initials { display: none; }
 .member { display: flex; flex-direction: column; }
@@ -537,9 +558,9 @@ sup.ref a { text-decoration: none; font-family: var(--ff-sans); font-size: .7rem
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--accent);
 }
-.member-link:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+.member-link:hover { color: var(--heading); text-decoration: underline; text-underline-offset: 3px; }
 .member-details {
   text-align: left;
   list-style: disc;
@@ -551,14 +572,14 @@ sup.ref a { text-decoration: none; font-family: var(--ff-sans); font-size: .7rem
 }
 .member-details li { margin-bottom: .35rem; }
 .member .member-bio { text-align: left; font-size: .9rem; margin-top: .5rem; }
-.member h3 { font-family: var(--ff-display); font-size: 1.12rem; color: var(--navy); margin-bottom: .35rem; }
+.member h3 { font-family: var(--ff-display); font-size: 1.12rem; color: var(--heading); margin-bottom: .35rem; }
 .member p { font-size: .95rem; color: var(--slate); line-height: 1.5; }
 .member .member-role {
   font-family: var(--ff-sans);
   font-size: .72rem;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--accent);
   margin-bottom: .5rem;
 }
 
@@ -576,15 +597,15 @@ sup.ref a { text-decoration: none; font-family: var(--ff-sans); font-size: .7rem
   font-family: var(--ff-display);
   font-size: 2.4rem;
   font-weight: 700;
-  color: var(--teal);
+  color: var(--accent);
   line-height: 1;
 }
-.meeting h3 { font-family: var(--ff-display); font-size: 1.45rem; color: var(--navy); margin-bottom: .25rem; }
+.meeting h3 { font-family: var(--ff-display); font-size: 1.45rem; color: var(--heading); margin-bottom: .25rem; }
 .meeting-meta {
   font-family: var(--ff-sans);
   font-size: .85rem;
   font-weight: 500;
-  color: var(--teal);
+  color: var(--accent);
   margin-bottom: 1rem;
 }
 .meeting-source { font-size: .85rem; color: var(--muted); }
@@ -595,6 +616,7 @@ sup.ref a { text-decoration: none; font-family: var(--ff-sans); font-size: .7rem
 /* ─── FOOTER ─────────────────────────────────────────────────────────────────── */
 .site-footer {
   background: var(--navy-deep);
+  border-top: 1px solid rgba(255,255,255,.06);
   color: rgba(255,255,255,.65);
   padding: 4rem 0 2rem;
 }
@@ -611,7 +633,7 @@ sup.ref a { text-decoration: none; font-family: var(--ff-sans); font-size: .7rem
   color: var(--white);
   margin-bottom: .75rem;
 }
-.footer-brand span { color: var(--teal-light); }
+.footer-brand span { color: var(--gold); }
 .footer-tagline { font-style: italic; font-size: 1rem; }
 .footer-col h4 {
   font-family: var(--ff-sans);
@@ -619,7 +641,7 @@ sup.ref a { text-decoration: none; font-family: var(--ff-sans); font-size: .7rem
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--teal-light);
+  color: var(--accent-light);
   margin-bottom: 1rem;
 }
 .footer-col ul li { margin-bottom: .5rem; }
@@ -675,7 +697,7 @@ sup.ref a { text-decoration: none; font-family: var(--ff-sans); font-size: .7rem
     display: none; flex-direction: column; gap: 0;
     position: fixed; top: var(--nav-h); left: 0; right: 0;
     background: var(--navy); padding: 1.5rem;
-    border-bottom: 2px solid var(--teal-light);
+    border-bottom: 2px solid var(--accent-light);
   }
   .nav-links.open { display: flex; }
   .nav-links li { width: 100%; }

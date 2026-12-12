@@ -36,7 +36,7 @@ GRID_N = 360            # surface resolution (points per angular direction)
 OUT_PATH = os.path.join(os.path.dirname(__file__), "..", "images", "dipole-map.png")
 
 # Site colors (match style.css tokens)
-NAVY = "#0f2a44"
+NAVY = "#0c1628"     # matches --navy in style.css
 
 
 def radial_field(points, r0, q):
@@ -109,9 +109,9 @@ def main():
     # Dipole arrow, drawn just outside the helmet above the source location
     # so it is visible; its direction matches the source orientation.
     base = src_dir * HELMET_R * 1.02 - q_dir * 0.018
-    ax.quiver(*base, *(q_dir * 0.036), color="#5fbfb8", linewidth=3,
+    ax.quiver(*base, *(q_dir * 0.036), color="#4ea8ff", linewidth=3,
               arrow_length_ratio=0.35, zorder=5)
-    ax.scatter(*(src_dir * HELMET_R * 1.02), color="#5fbfb8", s=18, zorder=6)
+    ax.scatter(*(src_dir * HELMET_R * 1.02), color="#4ea8ff", s=18, zorder=6)
 
     # Nose marker (+y is anterior)
     ax.plot([0, 0], [HELMET_R * 0.98, HELMET_R * 1.12], [0.01, 0.01],

@@ -11,9 +11,12 @@ MEG-TREC_Website/
 ├── board.html      # Board members
 ├── meetings.html   # Annual meetings (newest first)
 ├── meg.html        # Educational resource: MEG principles and techniques
-├── style.css       # Shared stylesheet (colors and fonts set in :root)
+├── style.css       # Shared stylesheet: dark black/navy palette, colors and fonts set in :root
 ├── site.js         # Shared script: mobile menu, fade-ins, sidebar highlighting
 ├── images/
+│   ├── MEG-TREC Brainwave Logo.png  # Original logo artwork
+│   ├── meg-trec-logo.jpg  # Logo resized for the home page logo card
+│   ├── favicon.png      # Browser tab icon, cropped from the logo
 │   ├── dipole-map.png   # 3D dipole field map (home page)
 │   ├── meg-system.jpg   # MEG system photo (add; drawing shows until then)
 │   └── board/           # Board headshots, see images/board/README.md
@@ -39,14 +42,13 @@ No build step is needed; every page is plain HTML.
 - Dates and location of the next annual meeting.
 - MEG system photo saved as `images/meg-system.jpg`, with a photo credit in the caption on `index.html`.
 - Board headshots in `images/board/` (file names listed in that folder's README).
-- A logo, if one exists; the site currently uses a text wordmark and an inline SVG favicon.
+- A version of the logo with a transparent background, if one can be made. The current artwork has a white background, so the home page shows it on a white card.
 
 ## Deployment on GitHub Pages
 
 1. In the repository, open **Settings → Pages**.
 2. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. The site will be published at `https://benbrinkmann.github.io/MEG-TREC_Website/`.
-4. A custom domain can be added on the same settings page.
+3. The site is served at the custom domain in `CNAME` (meg-trec.org).
 
 ## Local Preview
 

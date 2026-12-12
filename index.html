@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="The MEG Translational Research Consortium (MEG-TREC) brings together clinicians, researchers, and industry partners working to advance magnetoencephalography in research and patient care." />
   <title>MEG-TREC | MEG Translational Research Consortium</title>
-  <!-- Favicon: a small dipole contour mark drawn inline so no image file is needed -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f2a44'/%3E%3Cg fill='none' stroke='%235fbfb8' stroke-width='2'%3E%3Cellipse cx='11' cy='16' rx='4' ry='6'/%3E%3Cellipse cx='21' cy='16' rx='4' ry='6'/%3E%3C/g%3E%3C/svg%3E" />
+  <!-- Favicon: brain and field lines cropped from the MEG-TREC logo -->
+  <link rel="icon" type="image/png" href="images/favicon.png" />
   <link rel="stylesheet" href="style.css" />
   <style>
     /* ── HERO (home page only) ───────────────────────────────────────────────── */
@@ -17,7 +17,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: radial-gradient(ellipse at 70% 40%, var(--ocean) 0%, var(--navy) 45%, var(--navy-deep) 100%);
+      background: radial-gradient(ellipse at 50% 35%, #12274a 0%, var(--navy) 38%, var(--black) 100%);
     }
     /* Decorative field map sits behind the text */
     .hero-art {
@@ -40,20 +40,20 @@
       font-weight: 600;
       letter-spacing: .22em;
       text-transform: uppercase;
-      color: var(--teal-light);
+      color: var(--accent-light);
       display: block;
       margin-bottom: 1.25rem;
       animation: fadeUp .8s .2s both;
     }
     .hero-title {
       font-family: var(--ff-display);
-      font-size: clamp(2.4rem, 6.5vw, 4.75rem);
+      font-size: clamp(2.1rem, 5.5vw, 4rem);
       font-weight: 700;
       color: var(--white);
       line-height: 1.08;
       animation: fadeUp .9s .4s both;
     }
-    .hero-title em { color: var(--teal-light); font-style: normal; }
+    .hero-title em { color: var(--accent-light); font-style: normal; }
     .hero-subtitle {
       font-style: italic;
       font-size: clamp(1.05rem, 2.4vw, 1.35rem);
@@ -63,7 +63,7 @@
     }
     .hero-divider {
       width: 60px; height: 1px;
-      background: var(--teal-light);
+      background: var(--accent-light);
       margin: 2rem auto;
       animation: fadeIn .6s .8s both;
     }
@@ -79,15 +79,16 @@
       to   { opacity: 1; transform: translateY(0); }
     }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .logo-card { animation: fadeUp .8s .05s both; }
     @media (prefers-reduced-motion: reduce) {
-      .hero-eyebrow, .hero-title, .hero-subtitle, .hero-divider, .hero-actions { animation: none; }
+      .logo-card, .hero-eyebrow, .hero-title, .hero-subtitle, .hero-divider, .hero-actions { animation: none; }
     }
 
     /* ── MEETING CARD ────────────────────────────────────────────────────────── */
     .meeting-card {
-      background: var(--white);
+      background: var(--surface);
       border: 1px solid var(--rule);
-      border-left: 4px solid var(--teal);
+      border-left: 4px solid var(--accent);
       border-radius: var(--r);
       padding: 2rem 2.25rem;
       max-width: 760px;
@@ -97,13 +98,13 @@
     .meeting-card h3 {
       font-family: var(--ff-display);
       font-size: 1.4rem;
-      color: var(--navy);
+      color: var(--heading);
       margin-bottom: .35rem;
     }
     .meeting-meta {
       font-family: var(--ff-sans);
       font-size: .85rem;
-      color: var(--teal);
+      color: var(--accent);
       font-weight: 500;
       margin-bottom: 1rem;
     }
@@ -113,7 +114,7 @@
 
 <!-- ─── NAVIGATION (same block on every page; update the "active" class) ──── -->
 <nav class="site-nav" id="nav">
-  <a href="index.html" class="nav-brand">MEG-TREC<span>Translational Research Consortium</span></a>
+  <a href="index.html" class="nav-brand">MEG-<b>TREC</b><span>Translational Research Consortium</span></a>
   <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
     <span></span><span></span><span></span>
   </button>
@@ -133,7 +134,7 @@
   <svg class="hero-art" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g fill="none" stroke-width="1.2">
       <!-- Outflux lobe -->
-      <g stroke="#5fbfb8">
+      <g stroke="#4ea8ff">
         <ellipse cx="840" cy="330" rx="40"  ry="62"  stroke-opacity=".55"/>
         <ellipse cx="840" cy="330" rx="80"  ry="118" stroke-opacity=".42"/>
         <ellipse cx="840" cy="330" rx="122" ry="170" stroke-opacity=".30"/>
@@ -155,6 +156,9 @@
   </svg>
 
   <div class="hero-content">
+    <div class="logo-card">
+      <img src="images/meg-trec-logo.jpg" alt="MEG-TREC logo: a brain surrounded by magnetic field lines" width="880" height="587" />
+    </div>
     <span class="hero-eyebrow">MEG Translational Research Consortium</span>
     <h1 class="hero-title">Advancing <em>MEG</em><br>from the Laboratory<br>to the Clinic</h1>
     <p class="hero-subtitle">A national network of clinicians, scientists, and industry partners<br>working in magnetoencephalography</p>
