@@ -14,8 +14,9 @@ MEG-TREC_Website/
 ├── style.css       # Shared stylesheet: dark black/navy palette, colors and fonts set in :root
 ├── site.js         # Shared script: mobile menu, fade-ins, sidebar highlighting
 ├── images/
-│   ├── MEG-TREC Brainwave Logo.png  # Original logo artwork
-│   ├── meg-trec-logo.jpg  # Logo resized for the home page logo card
+│   ├── MEG-TREC Brainwave Logo.png  # Earlier logo artwork (white background)
+│   ├── MEG-TREC LogoDark.png  # Original logo artwork (black background)
+│   ├── meg-trec-logo-nav.png  # Navigation logo, black background converted to transparency
 │   ├── favicon.png      # Browser tab icon, cropped from the logo
 │   ├── dipole-map.png   # 3D dipole field map (home page)
 │   ├── meg-system.jpg   # MEG system photo (add; drawing shows until then)
@@ -42,7 +43,6 @@ No build step is needed; every page is plain HTML.
 - Dates and location of the next annual meeting.
 - MEG system photo saved as `images/meg-system.jpg`, with a photo credit in the caption on `index.html`.
 - Board headshots in `images/board/` (file names listed in that folder's README).
-- A version of the logo with a transparent background, if one can be made. The current artwork has a white background, so the home page shows it on a white card.
 
 ## Deployment on GitHub Pages
 

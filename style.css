@@ -92,21 +92,21 @@ ul { list-style: none; }
 }
 .site-nav.scrolled { background: rgba(4, 6, 11, 0.97); }
 .nav-brand {
-  font-family: var(--ff-sans);
-  font-size: 1.15rem;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
   color: var(--white);
-  letter-spacing: .04em;
-  line-height: 1.15;
 }
-.nav-brand b { color: var(--gold); font-weight: 600; }   /* echoes the gold TREC in the logo */
+/* Logo sits in the upper left; its black background was converted to transparency */
+.nav-brand img { height: calc(var(--nav-h) - 14px); width: auto; }
 .nav-brand span {
-  display: block;
   color: var(--accent-light);
   font-size: .62rem;
   font-weight: 500;
+  line-height: 1.3;
   letter-spacing: .14em;
   text-transform: uppercase;
+  max-width: 9rem;
 }
 .nav-links {
   display: flex;
@@ -196,20 +196,6 @@ ul { list-style: none; }
   margin: 1.25rem auto 0;
   position: relative;
 }
-
-/* ─── LOGO CARD ─────────────────────────────────────────────────────────────────
-   The logo artwork has a white background, so it is shown on a white card
-   with a soft azure glow that echoes the field lines in the logo. */
-.logo-card {
-  display: block;
-  width: min(440px, 82vw);
-  margin: 0 auto 2rem;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgba(140,200,255,.25), 0 0 48px rgba(78,168,255,.35), var(--shadow-lg);
-}
-.logo-card img { width: 100%; height: auto; }
 
 /* ─── CONTAINERS ─────────────────────────────────────────────────────────────── */
 .container { max-width: var(--max-w); margin: 0 auto; padding: 0 2rem; }

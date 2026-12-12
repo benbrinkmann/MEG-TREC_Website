@@ -79,9 +79,8 @@
       to   { opacity: 1; transform: translateY(0); }
     }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    .logo-card { animation: fadeUp .8s .05s both; }
     @media (prefers-reduced-motion: reduce) {
-      .logo-card, .hero-eyebrow, .hero-title, .hero-subtitle, .hero-divider, .hero-actions { animation: none; }
+      .hero-eyebrow, .hero-title, .hero-subtitle, .hero-divider, .hero-actions { animation: none; }
     }
 
     /* ── MEETING CARD ────────────────────────────────────────────────────────── */
@@ -114,7 +113,7 @@
 
 <!-- ─── NAVIGATION (same block on every page; update the "active" class) ──── -->
 <nav class="site-nav" id="nav">
-  <a href="index.html" class="nav-brand">MEG-<b>TREC</b><span>Translational Research Consortium</span></a>
+  <a href="index.html" class="nav-brand"><img src="images/meg-trec-logo-nav.png" alt="MEG-TREC" width="225" height="140" /><span>Translational Research Consortium</span></a>
   <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
     <span></span><span></span><span></span>
   </button>
@@ -156,9 +155,6 @@
   </svg>
 
   <div class="hero-content">
-    <div class="logo-card">
-      <img src="images/meg-trec-logo.jpg" alt="MEG-TREC logo: a brain surrounded by magnetic field lines" width="880" height="587" />
-    </div>
     <span class="hero-eyebrow">MEG Translational Research Consortium</span>
     <h1 class="hero-title">Advancing <em>MEG</em><br>from the Laboratory<br>to the Clinic</h1>
     <p class="hero-subtitle">A national network of clinicians, scientists, and industry partners<br>working in magnetoencephalography</p>
