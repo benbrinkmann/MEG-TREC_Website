@@ -286,6 +286,9 @@ ul { list-style: none; }
   gap: 4rem;
   align-items: center;
 }
+/* Home page About section: wider figure column so the US map is about 25% larger.
+   Defined before the mobile media query so small screens still stack to one column. */
+.split-map { grid-template-columns: 1fr 1.5fr; gap: 3rem; }
 .split-decorator { width: 60px; height: 3px; background: var(--accent); margin-bottom: 1.5rem; }
 .split-figure {
   background: var(--navy);
